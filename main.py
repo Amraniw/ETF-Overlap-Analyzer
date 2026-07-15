@@ -1,7 +1,20 @@
 print("ETF Overlap Analyzer")
 
-etf_1 = ["AAPL", "MSFT", "NVDA", "AMAZN", "TSLA"]
-etf_2 = ["AAPL", "MSFT", "META", "GOOGL", "TSLA"]
+etf_1 = {
+    "AAPL": 7.2,
+    "MSFT": 6.4,
+    "NVDA": 5.8,
+    "AMZN": 3.5,
+    "TSLA": 2.1
+}
+
+etf_2 = {
+    "AAPL": 8.5,
+    "MSFT": 7.9,
+    "META": 5.4,
+    "GOOGL": 4.8,
+    "TSLA": 3.0
+}
 
 def find_shared_holdings(first_etf, second_etf):
     overlapping_holdings = []
