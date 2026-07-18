@@ -29,7 +29,26 @@ def find_shared_holdings(first_etf, second_etf):
                                             
     return overlapping_holdings
 
+def calculate_overlap_score(shared_holdings):
+    overlap_score = 0
+
+    for holding in shared_holdings:
+        
+
+        shared_weight = min(
+            holding["etf_1_weight"],
+            holding["etf_2_weight"]
+        )
+
+        overlap_score += shared_weight
+    
+    return overlap_score
+
+        
+
 result = find_shared_holdings(etf_1, etf_2)
+overlap_score = calculate_overlap_score(result)
+print(f"\nOverlap score: {overlap_score:.1f}%")
 
 for holding in result:
     print(f"\n{holding['ticker']}")
