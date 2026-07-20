@@ -16,6 +16,14 @@ etf_2 = {
     "TSLA": 3.0
 }
 
+etf_3 = {
+    "JPM": 5.0,
+    "KO": 4.0,
+    "DIS": 3.0
+}
+
+empty_etf = {}
+
 def find_shared_holdings(first_etf, second_etf):
     overlapping_holdings = []
     
