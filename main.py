@@ -40,6 +40,8 @@ def calculate_overlap_score(shared_holdings):
             holding["etf_2_weight"]
         )
 
+        holding["shared_weight"] = shared_weight
+
         overlap_score += shared_weight
     
     return overlap_score
@@ -50,7 +52,14 @@ result = find_shared_holdings(etf_1, etf_2)
 overlap_score = calculate_overlap_score(result)
 print(f"\nOverlap score: {overlap_score:.1f}%")
 
-for holding in result:
-    print(f"\n{holding['ticker']}")
+sorted_holdings = sorted(
+    result,
+    key=lambda holding: holding["shared_weight"],
+    reverse=True
+)
+
+for index, holding in enumerate(sorted_holdings, start=1):
+    print(f"\n{index}. {holding['ticker']}")
+    print(f"Shared weight: {holding['shared_weight']}%")
     print(f"ETF 1 weight: {holding['etf_1_weight']}%")
     print(f"ETF 2 weight: {holding['etf_2_weight']}%")
