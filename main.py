@@ -1,28 +1,12 @@
-print("ETF Overlap Analyzer")
+import pandas as pd
 
-etf_1 = {
-    "AAPL": 7.2,
-    "MSFT": 6.4,
-    "NVDA": 5.8,
-    "AMZN": 3.5,
-    "TSLA": 2.1
-}
+data_1= pd.read_csv("etf_1.csv")
+data_2= pd.read_csv("etf_2.csv")
 
-etf_2 = {
-    "AAPL": 8.5,
-    "MSFT": 7.9,
-    "META": 5.4,
-    "GOOGL": 4.8,
-    "TSLA": 3.0
-}
+etf_1 = dict(zip(data_1["ticker"], data_1["weight"]))
+etf_2 = dict(zip(data_2["ticker"], data_2["weight"]))
 
-etf_3 = {
-    "JPM": 5.0,
-    "KO": 4.0,
-    "DIS": 3.0
-}
-
-empty_etf = {}
+print("\nETF Overlap Analyzer")
 
 def find_shared_holdings(first_etf, second_etf):
     overlapping_holdings = []
