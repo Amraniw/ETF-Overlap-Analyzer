@@ -1,7 +1,13 @@
 import pandas as pd
 
-data_1= pd.read_csv("etf_1.csv")
-data_2= pd.read_csv("etf_2.csv")
+first_etf_name = input("Enter first ETF file name: ")
+second_etf_name = input("Enter second ETF file name: ")
+
+first_file = first_etf_name + ".csv"
+second_file = second_etf_name + ".csv"
+
+data_1 = pd.read_csv(first_file)
+data_2 = pd.read_csv(second_file)
 
 etf_1 = dict(zip(data_1["ticker"], data_1["weight"]))
 etf_2 = dict(zip(data_2["ticker"], data_2["weight"]))
@@ -12,12 +18,12 @@ def find_shared_holdings(first_etf, second_etf):
     overlapping_holdings = []
     
     for stock in first_etf:
-        if stock in second_etf:                   #we use different names than the lists we have so that the user can put
+        if stock in second_etf:                   
             overlapping_holdings.append({
                 "ticker": stock,
                 "etf_1_weight": first_etf[stock],
                 "etf_2_weight": second_etf[stock]
-            })                                         # any etf names and the loop will run. first_etf will take the first etf name, in this case etf_1 but it can be any names. same for etf_2
+            })                                         
                                             
     return overlapping_holdings
 
@@ -41,7 +47,10 @@ def calculate_overlap_score(shared_holdings):
         
 
 result = find_shared_holdings(etf_1, etf_2)
+
 overlap_score = calculate_overlap_score(result)
+
+print(f"\nComparing {first_etf_name} and {second_etf_name}")
 print(f"\nOverlap score: {overlap_score:.1f}%")
 
 sorted_holdings = sorted(
