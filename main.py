@@ -6,8 +6,23 @@ second_etf_name = input("Enter second ETF file name: ")
 first_file = first_etf_name + ".csv"
 second_file = second_etf_name + ".csv"
 
-data_1 = pd.read_csv(first_file)
-data_2 = pd.read_csv(second_file)
+try:
+    data_1 = pd.read_csv(first_file)
+    data_2 = pd.read_csv(second_file)
+
+except FileNotFoundError:
+    print("One of the ETF files was not found.")
+    exit()
+
+required_columns = {"ticker", "weight"}
+
+if not required_columns.issubset(data_1.columns):
+    print(f"{first_file} must contain ticker and weight columns.")
+    exit()
+
+if not required_columns.issubset(data_2.columns):
+    print(f"{second_file} must contain ticker and weight columns.")
+    exit()
 
 etf_1 = dict(zip(data_1["ticker"], data_1["weight"]))
 etf_2 = dict(zip(data_2["ticker"], data_2["weight"]))
@@ -25,6 +40,7 @@ def find_shared_holdings(first_etf, second_etf):
                 "etf_2_weight": second_etf[stock]
             })                                         
                                             
+
     return overlapping_holdings
 
 def calculate_overlap_score(shared_holdings):
@@ -44,7 +60,6 @@ def calculate_overlap_score(shared_holdings):
     
     return overlap_score
 
-        
 
 result = find_shared_holdings(etf_1, etf_2)
 
