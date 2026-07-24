@@ -1,4 +1,15 @@
 import pandas as pd
+import os
+import requests
+from dotenv import load_dotenv
+
+load_dotenv()
+api_key = os.getenv("ALPHA_VANTAGE_API_KEY")
+
+if api_key:
+    print("API key loaded successfully.")
+else:
+    print("API key was not found")
 
 first_etf_name = input("Enter first ETF file name: ")
 second_etf_name = input("Enter second ETF file name: ")
