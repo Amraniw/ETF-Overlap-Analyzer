@@ -26,20 +26,34 @@ def get_etf_holdings(etf_symbol):
 
     response = requests.get(url, params=params)
     data = response.json()
+    
 
     if "holdings" not in data:
         print(data)
         return {}
 
     holdings = data["holdings"]
+    sectors = data["sectors"]
+
     etf_holdings = {}
+    etf_sectors = {}
 
     for holding in holdings:
         symbol = holding["symbol"]
         weight = round(float(holding["weight"]) * 100, 2)
         etf_holdings[symbol] = weight
 
-    return etf_holdings
+    
+ 
+    for sector in sectors:
+        sector_name = sector["sector"]
+        sector_weight = round(float(sector["weight"]) * 100, 2)
+
+        etf_sectors[sector_name] = sector_weight
+    
+    return etf_holdings, etf_sectors
+
+
 
 def find_shared_holdings(first_etf, second_etf):
     overlapping_holdings = []
@@ -72,21 +86,40 @@ def calculate_overlap_score(shared_holdings):
     
     return overlap_score
 
+def compare_sectors(first_sectors, second_sectors):
+    sector_comparison = []
+
+    for sector in first_sectors:
+        if sector in second_sectors:
+            weight_difference = abs(
+                first_sectors[sector] - second_sectors[sector]
+            )
+            sector_comparison.append({
+                "sector": sector,
+                "etf_1_weight": first_sectors[sector],
+                "etf_2_weight": second_sectors[sector],
+                "difference": weight_difference
+            })
+    return sector_comparison
+
+
 first_etf_symbol = input("Enter the first ETF ticker: ").upper()
 second_etf_symbol = input("Enter the second ETF ticker: ").upper()
 
-etf_1 = get_etf_holdings(first_etf_symbol)
+etf_1, sectors_1 = get_etf_holdings(first_etf_symbol)
 
 time.sleep(1.2)
 
-etf_2 = get_etf_holdings(second_etf_symbol)
+etf_2, sectors_2 = get_etf_holdings(second_etf_symbol)
 
-if not etf_1 or not etf_2:
+if not etf_1 or not etf_2 or not sectors_1 or not sectors_2:
     print("Could not load one or both ETFs.")
     exit()
 
+
 shared_holdings = find_shared_holdings(etf_1, etf_2)
 overlap_score = calculate_overlap_score(shared_holdings)
+sector_comparison = compare_sectors(sectors_1, sectors_2)
 
 print(f"\nComparing {first_etf_symbol} and {second_etf_symbol}")
 print(f"\nOverlap score: {overlap_score:.1f}%")
