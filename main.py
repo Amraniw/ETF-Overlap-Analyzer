@@ -121,6 +121,12 @@ shared_holdings = find_shared_holdings(etf_1, etf_2)
 overlap_score = calculate_overlap_score(shared_holdings)
 sector_comparison = compare_sectors(sectors_1, sectors_2)
 
+sorted_sectors = sorted(
+    sector_comparison,
+    key=lambda sector: sector["difference"],
+    reverse=True
+)
+
 print(f"\nComparing {first_etf_symbol} and {second_etf_symbol}")
 print(f"\nOverlap score: {overlap_score:.1f}%")
 
@@ -135,3 +141,12 @@ for index, holding in enumerate(sorted_holdings, start=1):
     print(f"Shared weight: {holding['shared_weight']}%")
     print(f"ETF 1 weight: {holding['etf_1_weight']}%")
     print(f"ETF 2 weight: {holding['etf_2_weight']}%")
+
+print("\nSector comparison:")
+
+for index, sector in enumerate(sorted_sectors, start=1):
+    print(f"\n{index}. {sector['sector']}")
+    print(f"{first_etf_symbol} weight: {sector ['etf_1_weight']}%")
+    print(f"{second_etf_symbol} weight: {sector ['etf_2_weight']}%")
+    print(f"Difference: {sector['difference']:.1f}%")
+
