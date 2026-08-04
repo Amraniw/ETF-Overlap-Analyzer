@@ -47,8 +47,16 @@ def main():
          reverse=True
          )
 
-    print(f"\nComparing {first_etf_symbol} and {second_etf_symbol}")
-    print(f"\nOverlap score: {overlap_score:.1f}%")
+    print("\n" + "=" *50)
+    print(f"{first_etf_symbol} vs {second_etf_symbol} ETF ANALYSIS")
+    print("=" * 50)
+
+    print(f"\nWeighted overlap score: {overlap_score:.1f}%")
+    print(f"Number of shared holdings: {len(shared_holdings)}")
+
+    print("\nTOP 10 SHARED HOLDINGS")
+    print("-" * 50)
+
 
     sorted_holdings = sorted(
         shared_holdings,
@@ -62,7 +70,8 @@ def main():
         print(f"ETF 1 weight: {holding['etf_1_weight']}%")
         print(f"ETF 2 weight: {holding['etf_2_weight']}%")
 
-    print("\nSector comparison:")
+    print("\nSECTOR DIFFERENCES")
+    print("-" * 50)
 
     for index, sector in enumerate(sorted_sectors, start=1):
         print(f"\n{index}. {sector['sector']}")
