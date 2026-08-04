@@ -79,6 +79,30 @@ def generate_insights(
     insights.append(
         f"The overlap is mainly driven by {top_tickers_text}."
     )
+
+    largest_sector_difference = sorted_sectors[0]
+
+    if (
+        largest_sector_difference["etf_1_weight"]
+        > largest_sector_difference["etf_2_weight"]
+    ):
+        higher_sector_etf = first_etf_symbol
+    else:
+        higher_sector_etf = second_etf_symbol
+    
+    insights.append(
+        f"{higher_sector_etf} has more exposure to "
+        f"{largest_sector_difference['sector']}, with a "
+        f"{largest_sector_difference['difference']:.1f}% difference."
+    )
+
+    if overlap_score >= 50:
+        insights.append(
+            "These ETFs may provide limited diversification because "
+            "a large portion of their weighted holdings overlap."
+        )
+
+
     
     return insights
     
