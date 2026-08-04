@@ -14,9 +14,9 @@ def get_etf_holdings(etf_symbol, api_key):
     data = response.json()
     
 
-    if "holdings" not in data:
-        print(data)
-        return {}
+    if "holdings" not in data or "sectors" not in data:
+        print("ETF data could not be found.")
+        return {}, {}
 
     holdings = data["holdings"]
     sectors = data["sectors"]
