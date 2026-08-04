@@ -6,7 +6,8 @@ from etf_api import get_etf_holdings
 from analysis import (
     find_shared_holdings,
     calculate_overlap_score,
-    compare_sectors
+    compare_sectors,
+    generate_insights
 )
 
 def main():
@@ -39,8 +40,6 @@ def main():
     overlap_score = calculate_overlap_score(shared_holdings)
     sector_comparison = compare_sectors(sectors_1, sectors_2)
 
-
-
     sorted_sectors = sorted(
          sector_comparison,
          key=lambda sector: sector["difference"],
@@ -63,6 +62,15 @@ def main():
         key=lambda holding: holding["shared_weight"],
         reverse=True
         )[:10]
+    
+    insights = generate_insights (
+    first_etf_symbol,
+    second_etf_symbol,
+    overlap_score,
+    sorted_holdings,
+    sorted_sectors
+    )
+
 
     for index, holding in enumerate(sorted_holdings, start=1):
         print(f"\n{index}. {holding['ticker']}")
@@ -78,6 +86,12 @@ def main():
         print(f"{first_etf_symbol} weight: {sector ['etf_1_weight']}%")
         print(f"{second_etf_symbol} weight: {sector ['etf_2_weight']}%")
         print(f"Difference: {sector['difference']:.1f}%")
+    
+    print("\nANALYSIS INSIGHTS")
+    print("-" * 50)
+
+    for insight in insights:
+        print(f"-{insight}")
 
 if __name__ == "__main__":
     main()

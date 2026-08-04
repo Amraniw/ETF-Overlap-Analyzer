@@ -44,3 +44,41 @@ def compare_sectors(first_sectors, second_sectors):
                 "difference": weight_difference
             })
     return sector_comparison
+
+def generate_insights(
+    first_etf_symbol,
+    second_etf_symbol,
+    overlap_score,
+    sorted_holdings,
+    sorted_sectors
+):
+    insights = []
+
+    if overlap_score >= 50:
+        insights.append(
+            f"{first_etf_symbol} and {second_etf_symbol} have a high "
+            f"weighted overlap of {overlap_score:.1f}%."
+        )
+    elif overlap_score >= 25:
+        insights.append(
+            f"{first_etf_symbol} and {second_etf_symbol} have a moderate "
+            f"weighted overlap of {overlap_score:.1f}%."
+        )
+    else:
+        insights.append(
+            f"{first_etf_symbol} and {second_etf_symbol} have a low "
+            f"weighted overlap of {overlap_score:.1f}%."
+        )
+    top_tickers = []
+
+    for holding in sorted_holdings[:3]:
+        top_tickers.append(holding["ticker"])
+    
+    top_tickers_text = ", ".join(top_tickers)
+
+    insights.append(
+        f"The overlap is mainly driven by {top_tickers_text}."
+    )
+    
+    return insights
+    
