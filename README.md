@@ -95,16 +95,6 @@ Enter the second ETF ticker: QQQ
 
 ## Project Structure
 
-```text
-etf_overlap_analyzer/
-├── main.py
-├── etf_api.py
-├── analysis.py
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
-
 - `main.py` — runs the command-line application
 - `etf_api.py` — fetches ETF data from Alpha Vantage
 - `analysis.py` — contains the overlap, sector, and insight logic
