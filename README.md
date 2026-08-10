@@ -1,11 +1,11 @@
-- ETF Overlap Analyzer
+# ETF Overlap Analyzer
 
 A Python command-line application that compares two exchange-traded funds using real ETF data.
 The program calculates the weighted overlap between two ETFs, identifies their largest shared holdings, compares their sector allocations, and generates simple written insights about the results.
 This project was built as a standalone Python application before being expanded into a separate professional web application.
 
 
-# Features 
+## Features 
 
 - Fetches real ETF holdings from the Alpha Vantage API
 - Accepts two ETF ticker symbols from the user
